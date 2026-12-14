@@ -1049,6 +1049,8 @@ function softwareRender(w,h,r,project){
  }
  out.putImageData(bitmap,0,0);
 }
+const touchRender=()=>window.matchMedia?.('(pointer: coarse)').matches || (navigator.maxTouchPoints>0&&window.innerWidth<900);
+let frameKey='',frameBounds=null,lastCanvasLabel='',exportFrame=false;
 let raf=0,quick=false,timer=0,gl=null,drawGpu=null,out=null,bricks=[],pickAt=null, key='', lastPlan='', angle=-.31,pitch=.59,zoom=1,panX=0,panY=0;
 function gpuSetup(){
  const G=cv.getContext('webgl',{antialias:true,alpha:true,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'low-power'});
@@ -1096,7 +1098,10 @@ function render(){
  raf=0;if(s.view==='plan')return;
  let cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;
  const dpr=window.devicePixelRatio||1,res=drawGpu?clamp(dpr*1.42,1.7,3):clamp(dpr*1.36,2,3);
- const scale=Math.min(quick&&!drawGpu?Math.max(1.05,Math.min(dpr,1.4)):res,Math.sqrt((drawGpu?6100000:quick?1200000:3500000)/(cw*ch))),w=Math.ceil(cw*scale),h=Math.ceil(ch*scale);
+ const mobile=!exportFrame&&touchRender(), motion=quick||animId!==0;
+ const cap=mobile?(drawGpu?1.50:motion?.85:1.10):quick&&!drawGpu?Math.max(1.05,Math.min(dpr,1.4)):res;
+ const pixels=mobile?(drawGpu?720000:motion?200000:360000):drawGpu?6100000:quick?1200000:3500000;
+ const scale=Math.min(cap,Math.sqrt(pixels/(cw*ch))),w=Math.ceil(cw*scale),h=Math.ceil(ch*scale);
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  let front=s.view==='front',ca=front?1:Math.cos(angle),sa=front?0:Math.sin(angle),cp=front?1:Math.cos(pitch),sp=front?0:Math.sin(pitch),R=front?9000:Math.max(W,D)*2.65+340;
  let ax=0,ay=0,r=1;
@@ -1104,14 +1109,20 @@ function render(){
   const x=a[0]-W/2,y=a[1]-111,z=a[2]-D/2, zc=x*sa+z*ca, p=R/(R-zc*cp-y*sp);
   return [ax+(x*ca-z*sa)*p*r,ay+(zc*sp-y*cp)*p*r,p];
  }
- let mnX=1e6,mnY=1e6,mxX=-1e6,mxY=-1e6;
- for(let f of quads)if(!f.moving)for(let p of f.p){let [x,y]=projectPt(p);mnX=Math.min(mnX,x);mnY=Math.min(mnY,y);mxX=Math.max(mxX,x);mxY=Math.max(mxY,y)}
+ const stamp=key+'|'+s.view+'|'+angle+'|'+pitch+'|'+W+'|'+D;
+ if(stamp!==frameKey){
+  let mnX=1e6,mnY=1e6,mxX=-1e6,mxY=-1e6;
+  for(let f of quads)if(!f.moving)for(let p of f.p){let [x,y]=projectPt(p);mnX=Math.min(mnX,x);mnY=Math.min(mnY,y);mxX=Math.max(mxX,x);mxY=Math.max(mxY,y)}
+  frameBounds=[mnX,mnY,mxX,mxY];frameKey=stamp;
+ }
+ const [mnX,mnY,mxX,mxY]=frameBounds;
  let safeH=h-50*scale,safeW=w-30*scale;
  r=Math.min(safeW*.9/(mxX-mnX),safeH*.89/(mxY-mnY))*zoom;
  ax=(w-(mnX+mxX)*r)/2+panX*w;ay=(safeH-(mnY+mxY)*r)/2+panY*h;
  for(let f of quads)f.screen=f.p.map(projectPt);
  if(drawGpu)drawGpu(w,h,quads);else softwareRender(w,h,r,projectPt);
- cv.setAttribute('aria-label',layout[s.l]+' кухня, '+dims()+', '+finishes[s.f][0]+'. Масштаб '+Math.round(zoom*100)+' %. Удерживайте и тяните для поворота. Клик по шкафчику открывает дверцу.');
+ const label=layout[s.l]+' кухня, '+dims()+', '+finishes[s.f][0]+'. Масштаб '+Math.round(zoom*100)+' %. Удерживайте и тяните для поворота. Клик по шкафчику открывает дверцу.';
+ if(label!==lastCanvasLabel){cv.setAttribute('aria-label',label);lastCanvasLabel=label}
 }
 function request(fast=false){quick=fast;clearTimeout(timer);if(fast)timer=setTimeout(()=>request(false),130);if(!raf)raf=requestAnimationFrame(render)}
 function home(){angle=s.l===2?-.21:s.l===3?-.34:s.l===1?-.49:-.4;pitch=s.l===2?.8:s.l===3?.61:s.l===1?.59:.39;zoom=1;panX=panY=0;request()}
@@ -1128,9 +1139,11 @@ function sync(openBefore,openAfter){
  const set=new Set([...openBefore,...openAfter,...anim.keys()]),before=new Map(anim);
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){anim.clear();build();request();return}
  let closing=[...openBefore].some(k=>!openAfter.has(k)),duration=s.h?(closing?870:590):265;
- let t0=null;
+ let t0=null,lastFrame=-Infinity;
  function step(t){
   if(t0===null)t0=t;let v=clamp((t-t0)/duration,0,1),k=closing&&s.h?1-Math.pow(1-v,3.45):v*v*(3-2*v);
+  if(v<1&&touchRender()&&!drawGpu&&t-lastFrame<28){animId=requestAnimationFrame(step);return}
+  lastFrame=t;
   set.forEach(id=>{let a=before.get(id)??Number(openBefore.has(id)),b=Number(openAfter.has(id));anim.set(id,a+(b-a)*k)});
   build();if(v<1)animId=requestAnimationFrame(step);else{animId=0;anim.clear()}
   request()
@@ -1174,13 +1187,13 @@ function capture(){
  const plan=s.view==='plan';
  if(plan){s.view='orbit';cv.hidden=false;$('#drawing').style.display='none'}
  try{
-  quick=false;render();
+  quick=false;exportFrame=true;render();
   const c=document.createElement('canvas'), f=Math.min(1,1800/Math.max(1,cv.width));
   c.width=Math.round(cv.width*f);c.height=Math.round(cv.height*f);
   const a=c.getContext('2d');const g=a.createRadialGradient(c.width/2,c.height/2,0,c.width/2,c.height/2,c.width*.67);
   g.addColorStop(0,'#58534a');g.addColorStop(1,'#22251f');a.fillStyle=g;a.fillRect(0,0,c.width,c.height);a.drawImage(cv,0,0,c.width,c.height);
   return c.toDataURL('image/jpeg',.92)
- }finally{if(plan){s.view='plan';cv.hidden=true;$('#drawing').style.display='block'}}
+ }finally{exportFrame=false;if(plan){s.view='plan';cv.hidden=true;$('#drawing').style.display='block'}else request()}
 }
 scene={update:update3d,home,request,capture,mesh:()=>quads};
 
