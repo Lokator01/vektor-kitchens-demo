@@ -199,6 +199,7 @@ body.bigStudio .mob{display:none!important}
 #vbTitle,#vbGuideTitle,#vbWorksTitle,#vbReviewsTitle{display:block;color:#fffbf3;font:400 clamp(66px,7.4vw,148px)/.995 var(--type);letter-spacing:-.05em}
 #vbTitle i,#vbGuideTitle i{font-weight:400;color:#f2c99e;letter-spacing:-.044em}
 .vbCopy{padding:0 0 2px;max-width:100%}
+.vbCopy>p.vbDemoLabel{margin:0 0 9px;color:#f5dfc4;font-size:.9rem;line-height:1.3}
 .vbCopy>p{font-size:clamp(17px,1.34vw,23px);max-width:23em;line-height:1.5;color:#f6f3eb;margin:clamp(19px,2vw,32px) 0 clamp(25px,2.5vw,46px);text-wrap:pretty}
 .vbCtas{display:flex;align-items:center;gap:clamp(20px,2.4vw,40px);flex-wrap:wrap}
 .vbCtas .primary{padding:17px 26px;color:#241907;background:var(--pale);font-weight:580;font-size:1.05rem;line-height:1.3}
@@ -351,9 +352,9 @@ body.bigStudio .mob{display:none!important}
 <g transform="matrix(1 .36 0 1 792 238)"><use href="#vbTall"/></g>
 <path d="M158 264l-90 49.5 76 27.4 90-49.5z" fill="#6a6e5f"/><path d="M68 314v355l76 27V341z" fill="#3f463d"/>
 <g transform="matrix(-1 .55 0 1 234 291)"><use href="#vbTall"/><path fill="#282d29" d="M0 111H90v127H0z"/><path fill="#141815" d="M0 131H90v68H0z"/><path d="M8 143h74M8 153h60v38H8z"/><circle cx="77" cy="179" r="5"/></g>
-</g></svg>
+</g></svg><picture><source media="(max-width: 610px)" srcset="photos/compact-mobile.webp" width="420" height="560"><img src="photos/compact.webp" width="600" height="800" alt="" fetchpriority="high"></picture>
 </div>
-<div class="vbCopy"><h1 id="vbTitle">Кухни на&nbsp;заказ<br><i>в&nbsp;Братске</i></h1>
+<div class="vbCopy"><p class="vbDemoLabel">Независимая демоверсия для ателье</p><h1 id="vbTitle">Кухни на&nbsp;заказ<br><i>в&nbsp;Братске</i></h1>
 <p>Задайте размеры, расставьте технику и&nbsp;посмотрите на&nbsp;свою кухню со&nbsp;всех сторон.</p>
 <div class="vbCtas"><a class="primary" href="#vbWorks">Работы ателье</a><a href="#configurator" class="vbSecondary">Создать 3D-проект</a></div>
 </div></section>
@@ -367,16 +368,29 @@ body.bigStudio .mob{display:none!important}
       <button type="button" aria-controls="vbKitchen24" aria-pressed="true">Двухцветная</button>
       <button type="button" aria-controls="vbKitchen86" aria-pressed="false">Компактная</button>
       <button type="button" aria-controls="vbKitchen163" aria-pressed="false">П‑образная</button>
+      <button type="button" aria-controls="vbKitchen67" aria-pressed="false">Синие фасады</button>
+      <button type="button" aria-controls="vbKitchen109" aria-pressed="false">Светлая угловая</button>
     </div>
     <div id="vbFrames">
       <figure class="vbShot" id="vbKitchen24">
+        <picture><img src="photos/two-tone.webp" width="800" height="600" decoding="async" alt="Белые фасады и тёмная столешница"></picture>
         <figcaption class="vbCaption"><strong>Двухцветная</strong><a href="https://t.me/mebel_vektor_bratsk/24" target="_blank" rel="noopener noreferrer">Оригинал</a></figcaption>
       </figure>
       <figure class="vbShot" id="vbKitchen86" hidden>
+        <picture><img src="photos/compact.webp" width="600" height="800" decoding="async" alt="Графитовые фасады и столешница под дерево" loading="lazy"></picture>
         <figcaption class="vbCaption"><strong>Компактная</strong><a href="https://t.me/mebel_vektor_bratsk/86" target="_blank" rel="noopener noreferrer">Оригинал</a></figcaption>
       </figure>
       <figure class="vbShot" id="vbKitchen163" hidden>
+        <picture><img src="photos/u-shaped.webp" width="600" height="800" decoding="async" alt="П-образная кухня с тёмными нижними фасадами" loading="lazy"></picture>
         <figcaption class="vbCaption"><strong>П‑образная</strong><a href="https://t.me/mebel_vektor_bratsk/163" target="_blank" rel="noopener noreferrer">Оригинал</a></figcaption>
+      </figure>
+      <figure class="vbShot" id="vbKitchen67" hidden>
+        <picture><img src="photos/blue.webp" width="600" height="800" decoding="async" alt="Угловой гарнитур с синими нижними фасадами" loading="lazy"></picture>
+        <figcaption class="vbCaption"><strong>Синие фасады</strong><a href="https://t.me/mebel_vektor_bratsk/67" target="_blank" rel="noopener noreferrer">Оригинал</a></figcaption>
+      </figure>
+      <figure class="vbShot" id="vbKitchen109" hidden>
+        <picture><img src="photos/light-corner.webp" width="400" height="800" decoding="async" alt="Светлая угловая кухня" loading="lazy"></picture>
+        <figcaption class="vbCaption"><strong>Светлая угловая</strong><a href="https://t.me/mebel_vektor_bratsk/109" target="_blank" rel="noopener noreferrer">Оригинал</a></figcaption>
       </figure>
     </div>
   </div>
@@ -427,7 +441,7 @@ body.bigStudio .mob{display:none!important}
 <div><a href="tel:+79021791667">+7 902 179-16-67</a><a href="mailto:mebel-vektor38@mail.ru">mebel-vektor38@mail.ru</a></div>
 <div><span>Проспект Ленина, 1, 1-й этаж</span><a class="" href="https://2gis.ru/bratsk/firm/7178140187107296" target="_blank" rel="noopener noreferrer">Смотреть на карте</a></div>
 <div class="vbSocial"><a class="" href="https://t.me/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">Telegram</a><a class="" href="https://vk.ru/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div>
-</div><div class="vbLegal"><p>Демоверсия для ателье «Вектор». Эскиз не заменяет замер и рабочий чертёж. Цены условные, без доставки, монтажа и техники.</p><a href="#vbHome">К началу</a></div></footer>
+</div><div class="vbLegal"><p>Независимая демоверсия для ателье «Вектор». Эскиз не заменяет замер и рабочий чертёж. Цены условные, без доставки, монтажа и техники.</p><a href="#vbHome">К началу</a></div></footer>
 <section id="vbReviews" aria-labelledby="vbReviewsTitle">
 <div class="vbReviewHead"><h2 id="vbReviewsTitle">Отзывы</h2><a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer"><b>5,0</b> из 5 · 50 оценок в 2ГИС</a></div>
 <div class="vbQuotes"><blockquote cite="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews"><p>«Идеально подобрали цвет кухни и&nbsp;расположение ящиков, подсказали что лучше сделать, а&nbsp;что убрать»</p><cite>Анна М. · <a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></cite></blockquote>
