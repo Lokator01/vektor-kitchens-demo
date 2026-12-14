@@ -57,7 +57,7 @@
 .vbCtas .primary{padding:17px 26px;color:#241907;background:var(--pale);font-weight:580;font-size:1.05rem;line-height:1.3}
 .vbSecondary{color:white;border-bottom:1px solid #ddd6c9a8;padding:5px 0 4px;line-height:1.3;font-size:1.05rem}
 #vbGuideTitle,#vbWorksTitle,#vbReviewsTitle{font-size:clamp(37px,4vw,74px);line-height:1.06}
-#vbWorks,#vbReviews{padding:clamp(47px,6.6vw,112px) 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+#vbWorks,#vbReviews,#vbGuide{padding:clamp(47px,6.6vw,112px) 0;border-top:1px solid var(--line);scroll-margin-top:12px}
 #vbWorks{margin-top:clamp(30px,5vw,80px);display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);gap:clamp(34px,6.4vw,112px);align-items:start}
 #vbGuide>p,#vbAlbum>p{font-size:clamp(16px,1.2vw,20px);color:var(--shade);line-height:1.59;margin:22px 0 30px;max-width:35em;text-wrap:pretty}
 #vbGuide details{border-top:1px solid var(--line)}#vbGuide details:last-of-type{border-bottom:1px solid var(--line)}
@@ -114,7 +114,7 @@
  #vbHeader .vbPhone{margin-left:auto;margin-right:8px}
  #vbTitle{font-size:clamp(48px,8.6vw,74px)}
  #vbWorks{grid-template-columns:1fr;gap:45px}
- #vbWorks p{max-width:42em}
+ #vbWorks p,#vbGuide p{max-width:42em}
  .vbQuotes{grid-template-columns:1fr;margin-bottom:28px}
  .vbQuotes p{max-width:24em}
  .vbQuotes blockquote{gap:12px}
@@ -134,9 +134,9 @@
  .vbCtas{gap:13px 19px;justify-content:flex-start}.vbCtas .primary{font-size:16px;padding:15px 17px}.vbCtas .vbSecondary{font-size:15px;white-space:nowrap}
  #configurator figure{margin-inline:-8px;border-radius:13px}
  #configurator #view h2{font-size:clamp(1.06rem,5.3vw,1.8rem)}
- #vbWorks,#vbReviews{padding:41px 0;gap:38px}
+ #vbWorks,#vbReviews,#vbGuide{padding:41px 0;gap:38px}
  #vbGuideTitle,#vbWorksTitle{font-size:clamp(36px,9vw,54px)}
- #vbWorks p{font-size:16px;margin:15px 0 20px}
+ #vbWorks p,#vbGuide p{font-size:16px;margin:15px 0 20px}
  #vbGuide details p{margin:0}
  .vbAlbumHeading{margin-bottom:18px}
  #vbContact{padding-top:33px;padding-bottom:max(28px,env(safe-area-inset-bottom));gap:28px}
@@ -169,7 +169,7 @@
 <a href="#vbHome" aria-label="Вектор · ателье мебели" class="vbSign"><svg width="177" height="33" class="vbLogo" viewBox="0 0 196 34" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
 <path d="M3 31V3h12c10 0 10 14 0 14H4m11 0c12 0 12 14 0 14H3M55 3H35v28h20M35 17h17M67 3v28M69 18 85 3M74 14l13 17M95 3h26M108 3v28M143 2.5a14.5 14.5 0 1 1 0 29 14.5 14.5 0 0 1 0-29ZM169 31V3h13a8.6 8.6 0 0 1 0 17.2h-12"/>
 <path stroke="#e6be8d" stroke-width="2" d="M143 15.5 155.5 3"/></svg><span>Ателье мебели</span></a>
-<nav id="vbNav" aria-label="Разделы сайта"><a href="#configurator">Конструктор кухни</a><a href="#vbWorks">Работы ателье</a><a href="#vbReviews">Отзывы</a><a href="#vbContact">Контакты</a></nav>
+<nav id="vbNav" aria-label="Разделы сайта"><a href="#vbWorks">Работы ателье</a><a href="#configurator">Конструктор кухни</a><a href="#vbContact">Контакты</a><a href="#vbReviews">Отзывы</a></nav>
 <a href="tel:+79021791667" class="vbPhone" aria-label="Позвонить в Вектор: +7 902 179-16-67"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 3c-2 0-3 2-2 5 2 6 8 12 14 13 3 1 5-2 4-4l-4-3-3 2c-2-1-5-4-6-6l2-3-3-4Z"/></svg>+7 902 179-16-67</a>
 <button id="vbMenu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="vbNav"><span></span><span></span></button>
 </header>
@@ -208,28 +208,10 @@
 </div>
 <div class="vbCopy"><h1 id="vbTitle">Кухни на&nbsp;заказ<br><i>в&nbsp;Братске</i></h1>
 <p>Выберите планировку, фасады и&nbsp;столешницу. Посмотрите на&nbsp;эскиз и&nbsp;сравните стоимость вариантов.</p>
-<div class="vbCtas"><a class="primary" href="#configurator">Собрать эскиз</a><a href="#vbWorks" class="vbSecondary">Работы ателье</a></div>
+<div class="vbCtas"><a class="primary" href="#vbWorks">Работы ателье</a><a href="#configurator" class="vbSecondary">Собрать эскиз</a></div>
 </div></section>
 </div>
-<div class="wrap"><main id="configurator"><section class="hero" id="view"><div class="topline"><div><h2>Эскиз кухни</h2></div><div class="controls" aria-label="Вид чертежа"><button class="mode" data-view="front" aria-pressed="true">Фасад</button><button class="mode" data-view="plan" aria-pressed="false">План сверху</button></div></div>
-<figure><svg id="drawing" viewBox="0 0 920 610" role="img" aria-label="Эскиз кухни"></svg><figcaption class="figfoot"><span id="layoutSummary"></span><span id="finishSummary"></span></figcaption></figure>
-<p class="caption" id="viewNote"></p>
-<div class="priceRow"><div><p class="hint">Ориентир за мебель · деморасчёт</p><div class="amount" data-amount></div></div><a class="primary" href="#result">Состав проекта</a></div>
-</section>
-<section class="editor" id="options"><div class="line"><h2>Параметры</h2><button class="quiet" id="reset">Сбросить</button></div>
-<fieldset class="group"><legend>Планировка</legend>
-<div class="layoutGrid" id="layouts"></div><div id="ranges"></div></fieldset>
-<fieldset class="group"><legend>Фасады</legend><div class="finish" id="finishes"></div><p class="desc" id="surface"></p></fieldset>
-<fieldset class="group"><legend>Столешница</legend><div class="flex" id="tops"></div></fieldset>
-<p class="desc">Материалы показаны для примера. Наличие уточнит мастер.</p><fieldset class="group"><legend>Фурнитура</legend><div class="flex" id="hardware"></div></fieldset>
-<fieldset class="group"><legend>Техника для встраивания</legend><div id="devices"></div><p class="desc">В расчёте только подготовка шкафов. Сами приборы в стоимость не входят.</p></fieldset>
-<div class="only-mobile" style="margin-top:12px"><a class="quiet" href="#view">Посмотреть эскиз</a></div>
-<section class="box" id="result"><p class="hint">Предварительно за мебель</p><div class="amount" data-amount aria-live="polite"></div><p class="hint">Демонстрационные цены, не прайс ателье. Итог зависит от замеров, материалов и наполнения шкафов.</p>
-<details><summary>Из чего складывается сумма</summary><div id="detail" class="breakdown"></div></details>
-<details id="spec"><summary>Что передать мастеру</summary><textarea id="brief" readonly aria-label="Описание проекта"></textarea></details>
-<div class="actions"><button class="primary" id="apply">Отправить заявку</button><button class="secondary" id="copy">Скопировать проект</button><a class="secondary" href="tel:+79021791667">Позвонить в ателье</a></div><p id="status" role="status"></p><p class="desc">Кнопка откроет черновик. В демо заявка не отправляется автоматически.</p></section>
-</section></main>
-
+<div class="wrap">
 <section id="vbWorks" aria-labelledby="vbWorksTitle">
 <div id="vbAlbum"><h2 id="vbWorksTitle">Работы ателье</h2>
   <p>В «Векторе» делают кухни, шкафы и&nbsp;другую корпусную мебель в&nbsp;Братске. Выберите понравившийся проект и&nbsp;покажите его мастеру.</p>
@@ -255,18 +237,26 @@
     </div>
   </div>
   <div class="vbPublications"><a class="" href="https://2gis.ru/bratsk/gallery/firm/7178140187107296" target="_blank" rel="noopener noreferrer">Фото работ в 2ГИС</a><a class="" href="https://t.me/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">Проекты в Telegram</a><a class="" href="https://vk.ru/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div></div>
-<div id="vbGuide"><h2 id="vbGuideTitle">От эскиза <i>до&nbsp;расчёта</i></h2>
-<p>Для первого разговора достаточно примерных размеров и&nbsp;списка техники. Мастер уточнит детали, от&nbsp;которых зависит цена.</p>
-<details open><summary>Как измерить кухню?</summary><p>Запишите длину каждой стены в сантиметрах. Отметьте на плане окно, дверь, трубы и розетки. Если что-то сложно измерить, покажите мастеру на фото.</p></details>
-<details><summary>Что рассказать о технике?</summary><p>Уточните, что останется на кухне и что нужно встроить. Для холодильника, духовки и посудомойки пригодятся размеры или названия моделей.</p></details>
-<details><summary>Почему у кухонь одной длины разные цены?</summary><p>За одинаковыми фасадами могут быть полки или выдвижные ящики с доводчиками. На цену влияют и сами фасады, столешница, фурнитура и угловые механизмы.</p></details>
-<details><summary>Как показать проект мастеру?</summary><p>Откройте <a href="#result">состав проекта</a> и скопируйте описание. Вставьте его в&nbsp;письмо или сообщение мастеру. В демоверсии заявка не отправляется автоматически.</p></details>
-</div></section>
-<section id="vbReviews" aria-labelledby="vbReviewsTitle">
-<div class="vbReviewHead"><h2 id="vbReviewsTitle">Отзывы</h2><a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer"><b>5,0</b> из 5 · 50 оценок в 2ГИС</a></div>
-<div class="vbQuotes"><blockquote cite="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews"><p>«Идеально подобрали цвет кухни и&nbsp;расположение ящиков, подсказали что лучше сделать, а&nbsp;что убрать»</p><cite>Анна М. · <a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></cite></blockquote>
-<blockquote cite="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews"><p>«Отдельный плюс за&nbsp;внимательного замерщика, который помог грамотно спланировать пространство»</p><cite>Александра Д. · <a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></cite></blockquote></div>
-<a class="vbReviewsLink" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">Читать все отзывы в 2ГИС</a></section>
+</section>
+<main id="configurator"><section class="hero" id="view"><div class="topline"><div><h2>Эскиз кухни</h2></div><div class="controls" aria-label="Вид чертежа"><button class="mode" data-view="front" aria-pressed="true">Фасад</button><button class="mode" data-view="plan" aria-pressed="false">План сверху</button></div></div>
+<figure><svg id="drawing" viewBox="0 0 920 610" role="img" aria-label="Эскиз кухни"></svg><figcaption class="figfoot"><span id="layoutSummary"></span><span id="finishSummary"></span></figcaption></figure>
+<p class="caption" id="viewNote"></p>
+<div class="priceRow"><div><p class="hint">Ориентир за мебель · деморасчёт</p><div class="amount" data-amount></div></div><a class="primary" href="#result">Состав проекта</a></div>
+</section>
+<section class="editor" id="options"><div class="line"><h2>Параметры</h2><button class="quiet" id="reset">Сбросить</button></div>
+<fieldset class="group"><legend>Планировка</legend>
+<div class="layoutGrid" id="layouts"></div><div id="ranges"></div></fieldset>
+<fieldset class="group"><legend>Фасады</legend><div class="finish" id="finishes"></div><p class="desc" id="surface"></p></fieldset>
+<fieldset class="group"><legend>Столешница</legend><div class="flex" id="tops"></div></fieldset>
+<p class="desc">Материалы показаны для примера. Наличие уточнит мастер.</p><fieldset class="group"><legend>Фурнитура</legend><div class="flex" id="hardware"></div></fieldset>
+<fieldset class="group"><legend>Техника для встраивания</legend><div id="devices"></div><p class="desc">В расчёте только подготовка шкафов. Сами приборы в стоимость не входят.</p></fieldset>
+<div class="only-mobile" style="margin-top:12px"><a class="quiet" href="#view">Посмотреть эскиз</a></div>
+<section class="box" id="result"><p class="hint">Предварительно за мебель</p><div class="amount" data-amount aria-live="polite"></div><p class="hint">Демонстрационные цены, не прайс ателье. Итог зависит от замеров, материалов и наполнения шкафов.</p>
+<details><summary>Из чего складывается сумма</summary><div id="detail" class="breakdown"></div></details>
+<details id="spec"><summary>Что передать мастеру</summary><textarea id="brief" readonly aria-label="Описание проекта"></textarea></details>
+<div class="actions"><button class="primary" id="apply">Отправить заявку</button><button class="secondary" id="copy">Скопировать проект</button><a class="secondary" href="tel:+79021791667">Позвонить в ателье</a></div><p id="status" role="status"></p><p class="desc">Кнопка откроет черновик. В демо заявка не отправляется автоматически.</p></section>
+</section></main>
+
 <footer id="vbContact"><div class="vbContactGrid">
 <div class="vbOutro"><a href="#vbHome" class="vbSign" aria-label="Вектор, в начало"><svg width="177" height="33" class="vbLogo" viewBox="0 0 196 34" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
 <path d="M3 31V3h12c10 0 10 14 0 14H4m11 0c12 0 12 14 0 14H3M55 3H35v28h20M35 17h17M67 3v28M69 18 85 3M74 14l13 17M95 3h26M108 3v28M143 2.5a14.5 14.5 0 1 1 0 29 14.5 14.5 0 0 1 0-29ZM169 31V3h13a8.6 8.6 0 0 1 0 17.2h-12"/>
@@ -275,6 +265,18 @@
 <div><span>Проспект Ленина, 1, 1-й этаж</span><a class="" href="https://2gis.ru/bratsk/firm/7178140187107296" target="_blank" rel="noopener noreferrer">Смотреть на карте</a></div>
 <div class="vbSocial"><a class="" href="https://t.me/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">Telegram</a><a class="" href="https://vk.ru/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div>
 </div><div class="vbLegal"><p>Демоверсия для ателье «Вектор». Эскиз не заменяет замер и рабочий чертёж. Цены условные, без доставки, монтажа и техники.</p><a href="#vbHome">К началу</a></div></footer>
+<section id="vbReviews" aria-labelledby="vbReviewsTitle">
+<div class="vbReviewHead"><h2 id="vbReviewsTitle">Отзывы</h2><a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer"><b>5,0</b> из 5 · 50 оценок в 2ГИС</a></div>
+<div class="vbQuotes"><blockquote cite="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews"><p>«Идеально подобрали цвет кухни и&nbsp;расположение ящиков, подсказали что лучше сделать, а&nbsp;что убрать»</p><cite>Анна М. · <a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></cite></blockquote>
+<blockquote cite="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews"><p>«Отдельный плюс за&nbsp;внимательного замерщика, который помог грамотно спланировать пространство»</p><cite>Александра Д. · <a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></cite></blockquote></div>
+<a class="vbReviewsLink" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">Читать все отзывы в 2ГИС</a></section>
+<section id="vbGuide" aria-labelledby="vbGuideTitle"><h2 id="vbGuideTitle">От эскиза <i>до&nbsp;расчёта</i></h2>
+<p>Для первого разговора достаточно примерных размеров и&nbsp;списка техники. Мастер уточнит детали, от&nbsp;которых зависит цена.</p>
+<details open><summary>Как измерить кухню?</summary><p>Запишите длину каждой стены в сантиметрах. Отметьте на плане окно, дверь, трубы и розетки. Если что-то сложно измерить, покажите мастеру на фото.</p></details>
+<details><summary>Что рассказать о технике?</summary><p>Уточните, что останется на кухне и что нужно встроить. Для холодильника, духовки и посудомойки пригодятся размеры или названия моделей.</p></details>
+<details><summary>Почему у кухонь одной длины разные цены?</summary><p>За одинаковыми фасадами могут быть полки или выдвижные ящики с доводчиками. На цену влияют и сами фасады, столешница, фурнитура и угловые механизмы.</p></details>
+<details><summary>Как показать проект мастеру?</summary><p>Откройте <a href="#result">состав проекта</a> и скопируйте описание. Вставьте его в&nbsp;письмо или сообщение мастеру. В демоверсии заявка не отправляется автоматически.</p></details>
+</section>
 
 </div>
 <div class="mob" id="sticky"><div><p class="hint">Ориентир · демо</p><div class="amount" data-amount></div></div><a class="primary" href="#result">Мой проект</a></div>
