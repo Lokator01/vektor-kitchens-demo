@@ -46,7 +46,8 @@
 .vbScene:before{content:"";background:radial-gradient(closest-side at 77% 52%,#cf996a30,transparent)}
 .vbScene>svg{width:82%;height:100%;left:25%;display:block}
 .vbScene img{width:100%;height:100%;object-fit:cover;display:block;object-position:var(--focus)}
-.vbScene img{background:transparent}
+.vbScene img{background:transparent;object-position:var(--focus,50% 47%)}
+.vbScene.hasPhoto>svg{display:none}
 .vbScene:after{content:"";z-index:2;background:linear-gradient(178deg,#080b0bbf,#080b0b17 25%,#080b0b05 55%,#080c0980),linear-gradient(75deg,#090b0bed 0%,#0b0c0bc4 18%,#0b0c0b75 37%,#08090705 68%)}
 .vbScene picture[hidden],.vbShot[hidden]{display:none}
 #vbTitle,#vbGuideTitle,#vbWorksTitle,#vbReviewsTitle{display:block;color:#fffbf3;font:400 clamp(66px,7.4vw,148px)/.995 var(--type);letter-spacing:-.05em}
@@ -73,11 +74,10 @@
 .vbPublications{justify-content:flex-start;gap:12px 24px;margin-top:18px}
 #vbAlbum{min-width:0}
 .vbShot{margin:0}
-.vbPost{overflow:hidden;border-radius:12px;background:#282c27;min-width:0}
-.vbPost:empty{display:none}
-.vbPost iframe{display:block;max-width:100%;min-width:0!important}
+.vbShot picture{display:block;aspect-ratio:1.46;border-radius:12px;overflow:hidden;touch-action:pan-y pinch-zoom}
+.vbShot img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
 .vbCaption{margin:14px 0;align-items:center;gap:6px 10px;font-size:1.04rem;line-height:1.45;touch-action:pan-y pinch-zoom}
-.vbCaption>a{font-size:.92rem}
+.vbCaption>a{font-size:.85rem}
 .vbChooser{display:flex;flex-wrap:wrap;gap:8px}
 .vbChooser button{min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;color:var(--shade);transition:color .22s ease,border-color .22s ease}
 .vbChooser button[aria-pressed=true]{border-color:#e7bc8c;color:var(--pale)}
@@ -127,7 +127,7 @@
  .vbLogo{width:clamp(102px,31vw,150px)}
  #vbCover{padding:134px var(--space) max(47px,calc(7svh + env(safe-area-inset-bottom)));min-height:max(535px,100vh);min-height:max(535px,100svh)}
  #vbTitle{font-size:clamp(38px,11.3vw,68px);line-height:1.03;letter-spacing:-.046em}
- .vbScene img{object-position:var(--focus-m)}
+ .vbScene img{object-position:var(--focus-m,52% 46%)}
  .vbScene>svg{left:-12%;top:2%;width:135%;height:61%}
  .vbScene:after{background:linear-gradient(0deg,#0c100efa 0%,#0c100ed9 25%,#0c100e93 44%,#0c100e16 70%,#06090721 81%,#090c0bb8 100%)}
  .vbCopy>p{max-width:22em;font-size:16px;margin:17px 0 23px;line-height:1.5}
@@ -138,6 +138,7 @@
  #vbGuideTitle,#vbWorksTitle{font-size:clamp(36px,9vw,54px)}
  #vbWorks p,#vbGuide p{font-size:16px;margin:15px 0 20px}
  #vbGuide details p{margin:0}
+ .vbShot picture{aspect-ratio:1.2}
  .vbAlbumHeading{margin-bottom:18px}
  #vbContact{padding-top:33px;padding-bottom:max(28px,env(safe-area-inset-bottom));gap:28px}
  .vbContactGrid{display:grid;gap:21px}.vbContactGrid>div{gap:3px}
@@ -215,28 +216,25 @@
 <section id="vbWorks" aria-labelledby="vbWorksTitle">
 <div id="vbAlbum"><h2 id="vbWorksTitle">Работы ателье</h2>
   <p>В «Векторе» делают кухни, шкафы и&nbsp;другую корпусную мебель в&nbsp;Братске. Выберите понравившийся проект и&nbsp;покажите его мастеру.</p>
-  <div class="vbReel" role="group" aria-label="Фотографии кухонь">
+  <div class="vbReel" role="group" aria-label="Работы ателье">
     <div class="vbChooser" role="group" aria-label="Выбрать кухню">
       <button type="button" aria-controls="vbKitchen24" aria-pressed="true">Двухцветная</button>
       <button type="button" aria-controls="vbKitchen86" aria-pressed="false">Компактная</button>
-      <button type="button" aria-controls="vbKitchen163" aria-pressed="false">П-образная</button>
+      <button type="button" aria-controls="vbKitchen163" aria-pressed="false">П‑образная</button>
     </div>
     <div id="vbFrames">
       <figure class="vbShot" id="vbKitchen24">
-        <figcaption class="vbCaption"><strong>Белый верх, тёмный низ</strong><a href="https://t.me/mebel_vektor_bratsk/24" target="_blank" rel="noopener noreferrer">Оригинал в Telegram</a></figcaption>
-        <div class="vbPost" data-post="mebel_vektor_bratsk/24"></div>
+        <figcaption class="vbCaption"><strong>Двухцветная</strong><a href="https://t.me/mebel_vektor_bratsk/24" target="_blank" rel="noopener noreferrer">Оригинал</a></figcaption>
       </figure>
       <figure class="vbShot" id="vbKitchen86" hidden>
-        <figcaption class="vbCaption"><strong>Компактный кухонный гарнитур</strong><a href="https://t.me/mebel_vektor_bratsk/86" target="_blank" rel="noopener noreferrer">Оригинал в Telegram</a></figcaption>
-        <div class="vbPost" data-post="mebel_vektor_bratsk/86"></div>
+        <figcaption class="vbCaption"><strong>Компактная</strong><a href="https://t.me/mebel_vektor_bratsk/86" target="_blank" rel="noopener noreferrer">Оригинал</a></figcaption>
       </figure>
       <figure class="vbShot" id="vbKitchen163" hidden>
-        <figcaption class="vbCaption"><strong>П-образная кухня</strong><a href="https://t.me/mebel_vektor_bratsk/163" target="_blank" rel="noopener noreferrer">Оригинал в Telegram</a></figcaption>
-        <div class="vbPost" data-post="mebel_vektor_bratsk/163"></div>
+        <figcaption class="vbCaption"><strong>П‑образная</strong><a href="https://t.me/mebel_vektor_bratsk/163" target="_blank" rel="noopener noreferrer">Оригинал</a></figcaption>
       </figure>
     </div>
   </div>
-  <div class="vbPublications"><a class="" href="https://2gis.ru/bratsk/gallery/firm/7178140187107296" target="_blank" rel="noopener noreferrer">Фото работ в 2ГИС</a><a class="" href="https://t.me/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">Проекты в Telegram</a><a class="" href="https://vk.ru/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div></div>
+  <div class="vbPublications"><a class="" href="https://2gis.ru/bratsk/gallery/firm/7178140187107296" target="_blank" rel="noopener noreferrer">Фото работ в 2ГИС</a><a class="" href="https://vk.ru/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div></div>
 </section>
 <main id="configurator"><section class="hero" id="view"><div class="topline"><div><h2>Эскиз кухни</h2></div><div class="controls" aria-label="Вид чертежа"><button class="mode" data-view="front" aria-pressed="true">Фасад</button><button class="mode" data-view="plan" aria-pressed="false">План сверху</button></div></div>
 <figure><svg id="drawing" viewBox="0 0 920 610" role="img" aria-label="Эскиз кухни"></svg><figcaption class="figfoot"><span id="layoutSummary"></span><span id="finishSummary"></span></figcaption></figure>
@@ -368,9 +366,15 @@ show();window.addEventListener('resize',show,{passive:true});window.addEventList
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('isOpen')){toggle(false);menu.focus()}});
  const hero=q('.vbScene img');
  if(hero){
-  function fallback(){hero.parentElement.hidden=true}
+  const cover=hero.closest('.vbScene');
+  const showPhoto=()=>cover.classList.toggle('hasPhoto',hero.naturalWidth>0);
+  const fallback=()=>{hero.parentElement.hidden=true;showPhoto()};
+  hero.addEventListener('load',showPhoto);
   hero.addEventListener('error',fallback);
-  if(hero.complete&&!hero.naturalWidth)fallback();
+  if(hero.complete){
+   if(hero.naturalWidth)showPhoto();
+   else fallback();
+  }
  }
  const shots=all('.vbShot'),btns=all('.vbChooser button'),jet=q('.vbReel'),fr=q('#vbFrames');
  if(!jet||!shots.length)return;
@@ -379,17 +383,6 @@ show();window.addEventListener('resize',show,{passive:true});window.addEventList
   index=(next+shots.length)%shots.length;
   shots.forEach((shot,i)=>{shot.hidden=i!==index});
   btns.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-  const post=shots[index].querySelector('.vbPost');
-  if(!post||post.hasChildNodes())return;
-  const widget=document.createElement('script');
-  widget.async=true;
-  widget.src='https://telegram.org/js/telegram-widget.js?22';
-  widget.dataset.telegramPost=post.dataset.post;
-  widget.dataset.width='100%';
-  widget.dataset.dark='1';
-  widget.dataset.userpic='false';
-  widget.addEventListener('error',()=>widget.remove(),{once:true});
-  post.append(widget);
  };
  show(0);
  btns.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
