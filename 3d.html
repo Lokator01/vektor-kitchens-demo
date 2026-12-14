@@ -229,7 +229,8 @@ body.bigStudio .mob{display:none!important}
 .vbChooser button{min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;color:var(--shade);transition:color .22s ease,border-color .22s ease}
 .vbChooser button[aria-pressed=true]{border-color:#e7bc8c;color:var(--pale)}
 .vbChooser button:focus-visible{outline-offset:2px}
-#vbReviewsTitle{font-family:inherit;text-transform:uppercase;font-size:clamp(49px,6vw,115px);letter-spacing:-.051em;font-weight:450}
+#vbReviewsTitle{font-size:clamp(32px,3.2vw,54px);letter-spacing:-.035em}
+.vbReviewStar{color:var(--pale);font-size:.85em;margin-inline-end:.4em}
 .vbReviewHead{align-items:center}
 .vbReviewHead a{font-size:clamp(17px,1.35vw,22px);color:#e2dfd5}
 .vbReviewHead b{font-weight:400;font-variant-numeric:tabular-nums;font-size:1.6em;color:var(--pale)}
@@ -317,7 +318,7 @@ body.bigStudio .mob{display:none!important}
 <a href="#vbHome" aria-label="Вектор · ателье мебели" class="vbSign"><svg width="177" height="33" class="vbLogo" viewBox="0 0 196 34" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
 <path d="M3 31V3h12c10 0 10 14 0 14H4m11 0c12 0 12 14 0 14H3M55 3H35v28h20M35 17h17M67 3v28M69 18 85 3M74 14l13 17M95 3h26M108 3v28M143 2.5a14.5 14.5 0 1 1 0 29 14.5 14.5 0 0 1 0-29ZM169 31V3h13a8.6 8.6 0 0 1 0 17.2h-12"/>
 <path stroke="#e6be8d" stroke-width="2" d="M143 15.5 155.5 3"/></svg><span>Ателье мебели</span></a>
-<nav id="vbNav" aria-label="Разделы сайта"><a href="#vbWorks">Работы ателье</a><a href="#configurator">3D-конструктор</a><a href="#vbContact">Контакты</a><a href="#vbReviews">Отзывы</a></nav>
+<nav id="vbNav" aria-label="Разделы сайта"><a href="#vbWorks">Работы ателье</a><a href="#configurator">3D-конструктор</a><a href="#vbReviews">Отзывы</a><a href="#vbContact">Контакты</a></nav>
 <a href="tel:+79021791667" class="vbPhone" aria-label="Позвонить в Вектор: +7 902 179-16-67"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 3c-2 0-3 2-2 5 2 6 8 12 14 13 3 1 5-2 4-4l-4-3-3 2c-2-1-5-4-6-6l2-3-3-4Z"/></svg>+7 902 179-16-67</a>
 <button id="vbMenu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="vbNav"><span></span><span></span></button>
 </header>
@@ -434,18 +435,10 @@ body.bigStudio .mob{display:none!important}
 <dialog id="draft"><div class="line"><h2>Ваш проект</h2><button class="secondary" id="closeDraft">Закрыть</button></div><p>Это предпросмотр заявки. Отправка пока не подключена. Скопируйте описание, чтобы передать его мастеру самостоятельно.</p><textarea id="draftText" readonly aria-label="Текст заявки"></textarea><div class="actions"><button id="draftCopy" class="primary">Скопировать</button><a href="tel:+79021791667" class="secondary">Позвонить</a></div><p id="feedback" role="status"></p></dialog>
 </main>
 
-<footer id="vbContact"><div class="vbContactGrid">
-<div class="vbOutro"><a href="#vbHome" class="vbSign" aria-label="Вектор, в начало"><svg width="177" height="33" class="vbLogo" viewBox="0 0 196 34" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-<path d="M3 31V3h12c10 0 10 14 0 14H4m11 0c12 0 12 14 0 14H3M55 3H35v28h20M35 17h17M67 3v28M69 18 85 3M74 14l13 17M95 3h26M108 3v28M143 2.5a14.5 14.5 0 1 1 0 29 14.5 14.5 0 0 1 0-29ZM169 31V3h13a8.6 8.6 0 0 1 0 17.2h-12"/>
-<path stroke="#e6be8d" stroke-width="2" d="M143 15.5 155.5 3"/></svg></a><span>Ателье мебели · Братск</span></div>
-<div><a href="tel:+79021791667">+7 902 179-16-67</a><a href="mailto:mebel-vektor38@mail.ru">mebel-vektor38@mail.ru</a></div>
-<div><span>Проспект Ленина, 1, 1-й этаж</span><a class="" href="https://2gis.ru/bratsk/firm/7178140187107296" target="_blank" rel="noopener noreferrer">Смотреть на карте</a></div>
-<div class="vbSocial"><a class="" href="https://t.me/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">Telegram</a><a class="" href="https://vk.ru/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div>
-</div><div class="vbLegal"><p>Независимая демоверсия для ателье «Вектор». Эскиз не заменяет замер и рабочий чертёж. Цены условные, без доставки, монтажа и техники.</p><a href="#vbHome">К началу</a></div></footer>
 <section id="vbReviews" aria-labelledby="vbReviewsTitle">
-<div class="vbReviewHead"><h2 id="vbReviewsTitle">Отзывы</h2><a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer"><b>5,0</b> из 5 · 50 оценок в 2ГИС</a></div>
-<div class="vbQuotes"><blockquote cite="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews"><p>«Идеально подобрали цвет кухни и&nbsp;расположение ящиков, подсказали что лучше сделать, а&nbsp;что убрать»</p><cite>Анна М. · <a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></cite></blockquote>
-<blockquote cite="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews"><p>«Отдельный плюс за&nbsp;внимательного замерщика, который помог грамотно спланировать пространство»</p><cite>Александра Д. · <a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></cite></blockquote></div>
+<div class="vbReviewHead"><h2 id="vbReviewsTitle">Отзывы</h2><a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer"><span class="vbReviewStar" aria-hidden="true">★</span><b>5,0</b> из 5 · 50 оценок в 2ГИС</a></div>
+<div class="vbQuotes"><blockquote cite="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews"><p>Подобрали цвет кухни и расположение ящиков.</p><cite>Пересказ отзыва · <a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></cite></blockquote>
+<blockquote cite="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews"><p>Замерщик помог спланировать пространство.</p><cite>Пересказ отзыва · <a class="" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></cite></blockquote></div>
 <a class="vbReviewsLink" href="https://2gis.ru/bratsk/firm/7178140187107296/tab/reviews" target="_blank" rel="noopener noreferrer">Читать все отзывы в 2ГИС</a></section>
 <section id="vbGuide" aria-labelledby="vbGuideTitle"><h2 id="vbGuideTitle">От эскиза <i>до&nbsp;расчёта</i></h2>
 <p>Для первого разговора достаточно примерных размеров и&nbsp;списка техники. Мастер уточнит детали, от&nbsp;которых зависит цена.</p>
@@ -454,6 +447,14 @@ body.bigStudio .mob{display:none!important}
 <details><summary>Почему у кухонь одной длины разные цены?</summary><p>За одинаковыми фасадами могут быть полки или выдвижные ящики с доводчиками. На цену влияют и сами фасады, столешница, фурнитура и угловые механизмы.</p></details>
 <details><summary>Как показать проект мастеру?</summary><p>Откройте <a href="#result">состав проекта</a> и скопируйте описание. Вставьте его в&nbsp;письмо или сообщение мастеру и&nbsp;прикрепите изображение проекта. В демоверсии заявка не отправляется автоматически.</p></details>
 </section>
+<footer id="vbContact"><div class="vbContactGrid">
+<div class="vbOutro"><a href="#vbHome" class="vbSign" aria-label="Вектор, в начало"><svg width="177" height="33" class="vbLogo" viewBox="0 0 196 34" fill="none" stroke="currentColor" stroke-width="2.85" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+<path d="M3 31V3h12c10 0 10 14 0 14H4m11 0c12 0 12 14 0 14H3M55 3H35v28h20M35 17h17M67 3v28M69 18 85 3M74 14l13 17M95 3h26M108 3v28M143 2.5a14.5 14.5 0 1 1 0 29 14.5 14.5 0 0 1 0-29ZM169 31V3h13a8.6 8.6 0 0 1 0 17.2h-12"/>
+<path stroke="#e6be8d" stroke-width="2" d="M143 15.5 155.5 3"/></svg></a><span>Ателье мебели · Братск</span></div>
+<div><a href="tel:+79021791667">+7 902 179-16-67</a><a href="mailto:mebel-vektor38@mail.ru">mebel-vektor38@mail.ru</a></div>
+<div><span>Проспект Ленина, 1, 1-й этаж</span><a class="" href="https://2gis.ru/bratsk/firm/7178140187107296" target="_blank" rel="noopener noreferrer">Смотреть на карте</a></div>
+<div class="vbSocial"><a class="" href="https://t.me/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">Telegram</a><a class="" href="https://vk.ru/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div>
+</div><div class="vbLegal"><p>Независимая демоверсия для ателье «Вектор». Эскиз не заменяет замер и рабочий чертёж. Цены условные, без доставки, монтажа и техники.</p><a href="#vbHome">К началу</a></div></footer>
 
 </div>
 <div class="mob" id="sticky"><div><p class="hint">Ориентир · демо</p><div class="amount" data-amount></div></div><a class="primary" href="#result">Мой проект</a></div>
