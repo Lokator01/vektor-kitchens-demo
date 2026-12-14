@@ -77,8 +77,9 @@
 .vbShot{margin:0}
 .vbShot picture{display:block;aspect-ratio:1.46;border-radius:12px;overflow:hidden;touch-action:pan-y pinch-zoom}
 .vbShot img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
-.vbCaption{margin:14px 0;align-items:center;gap:6px 10px;font-size:1.04rem;line-height:1.45;touch-action:pan-y pinch-zoom}
-.vbCaption>a{font-size:.85rem}
+.vbCaption{box-sizing:border-box;inline-size:100%;max-inline-size:100%;margin:14px 0;padding-inline:clamp(16px,4vw,20px);align-items:center;gap:6px 10px;font-size:1.04rem;line-height:1.45;touch-action:pan-y pinch-zoom}
+.vbCaption strong,.vbCaption>a{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+.vbCaption>a{display:inline-flex;align-items:center;min-block-size:44px;margin-inline-start:auto;padding:0;border:0;font-size:.85rem;text-decoration:underline}
 .vbChooser{display:flex;flex-wrap:wrap;gap:8px}
 .vbChooser button{min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;color:var(--shade);transition:color .22s ease,border-color .22s ease}
 .vbChooser button[aria-pressed=true]{border-color:#e7bc8c;color:var(--pale)}
