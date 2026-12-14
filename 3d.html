@@ -385,7 +385,7 @@ body.bigStudio .mob{display:none!important}
 <button class="secondary" id="dragMode">Расставить технику на плане</button>
 <button class="quiet" id="example">Пример: угловая кухня с пеналом</button>
 </fieldset>
-<fieldset class="group"><legend>Встроенная техника</legend><div id="devices"></div><label class="check"><input type="checkbox" id="tower"><span>Пенал для СВЧ</span></label><p class="desc" role="status" id="warn"></p><button class="secondary" id="arrangeDevices">Расставить технику</button><p class="desc">В стоимости только подготовка шкафов под технику, сами приборы не включены.</p></fieldset>
+<fieldset class="group"><legend>Встроенная техника</legend><div id="devices"></div><div id="coldControls" hidden><p class="desc">Откройте камеру здесь или нажмите на её дверцу в 3D.</p><div class="flex" role="group" aria-label="Дверцы холодильника"><button type="button" class="option" id="coldTop" aria-pressed="false">Холодильник</button><button type="button" class="option" id="coldBottom" aria-pressed="false">Морозилка</button></div></div><label class="check"><input type="checkbox" id="tower"><span>Пенал для СВЧ</span></label><p class="desc" role="status" id="warn"></p><button class="secondary" id="arrangeDevices">Расставить технику</button><p class="desc">В стоимости только подготовка шкафов под технику, сами приборы не включены.</p></fieldset>
 <fieldset class="group"><legend>Фасады</legend><div class="finish" id="finishes"></div><p class="desc" id="surface"></p></fieldset>
 <fieldset class="group"><legend>Столешница</legend><div class="finish" id="tops"></div><p class="desc" id="topNote"></p></fieldset>
 <fieldset class="group"><legend>Фурнитура</legend><div class="flex" id="hardware"></div></fieldset>
@@ -557,6 +557,12 @@ function init(){
  $('#area').onchange=fit;$('#area').onkeydown=e=>{if(e.key==='Enter')fit()};
  $('#fit').onclick=fit; 
  $('#lighting').onclick=()=>{s.light=!s.light;update()};$('#decor').onclick=()=>{s.decor=!s.decor;update()};
+ for(const [button,prefix] of [['#coldTop','u'],['#coldBottom','l']])$(button).onclick=()=>{
+  if(!project.fridge)return;
+  const key=prefix+project.fridge.id;
+  if(s.open.has(key))s.open.delete(key);else s.open.add(key);
+  update()
+ };
  $('#doors').onclick=()=>{if(s.open.size)s.open.clear();else s.open=new Set(project.all.flatMap(u=>['l'+u.id,'u'+u.id]));update()};
  $('#toResult').onclick=()=>$('#result').scrollIntoView({block:'start'});
  $('#full').onclick=toggleFS;
@@ -598,6 +604,11 @@ function update(){
  $('#detail').innerHTML=c.lines.filter(a=>a[1]).map(a=>'<div class="line"><span>'+a[0]+'</span><span>'+rub(a[1])+'</span></div>').join('')+'<p class="desc">Базовый расчёт: '+rub(c.total)+'. Диапазон: ±10% с округлением наружу до тысячи. Углы не считаются дважды.</p>';
  $('#brief').value=planData().brief;$('#suggest').textContent=fitting();
  $('#islandNote').textContent=s.l===3?(s.area<16||s.w[0]-s.w[1]<180?'Места может не хватить. Для острова важны проходы и точные размеры комнаты.':'Проход от гарнитура до острова — 100 см. Проверьте остальные проходы на замере.'):'';
+ $('#coldControls').hidden=!P.fridge||s.view==='plan';
+ if(P.fridge){
+  $('#coldTop').setAttribute('aria-pressed',String(s.open.has('u'+P.fridge.id)));
+  $('#coldBottom').setAttribute('aria-pressed',String(s.open.has('l'+P.fridge.id)));
+ }
  $('#lighting').setAttribute('aria-pressed',String(s.light));$('#decor').setAttribute('aria-pressed',String(s.decor));$('#doors').textContent=s.open.size?'Закрыть дверцы':'Открыть шкафы';
  let plan=s.view==='plan';$('#drawing').hidden= !plan;$('#drawing').style.display=plan?'block':'none';$('#kitchen3').hidden=plan;$('#camera').hidden=plan;$('#turns').hidden=plan;$('#planTools').hidden=!plan;
  $('#viewNote').textContent=plan?'Перетащите значок или выберите технику и место в списках. Вытяжка следует за плитой.':s.view==='front'?'Фасад основной стены. Для боковых секций переключитесь на 3D.':'Крутите мышью или пальцем. Колесо и щипок меняют масштаб. Нажмите на дверцу, чтобы открыть.';
@@ -713,11 +724,15 @@ function makeNoise(){
 function build(){
  const P=project;W=P.W;D=P.D;quads=[];footprints=[];
  const color=finishes[s.f][2], top=tops[s.t][1], grain=finishes[s.f][4], ttex=tops[s.t][4], edge='#211f1a', metal='#b7b1a2',glass='#171c1e';
- let map=(x,y,z)=>[x,y,z],id='',decorDone=false;
+ let map=(x,y,z)=>[x,y,z],id='',decorDone=false,part=null;
+ function partSeed(key){
+  let h=121;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))&511;
+  return h
+ }
  function quad(a,b,c,d,hex,m,mat=0) {
   let n=parseInt(hex.slice(1),16),A=map(...a),B=map(...b),C=map(...c),E=map(...d);
   let u=Math.hypot(...a.map((e,i)=>e-b[i])),v=Math.hypot(...b.map((e,i)=>e-c[i]));
-  quads.push({p:[A,B,C,E],r:((n>>16)&255)*m,g:((n>>8)&255)*m,b:(n&255)*m,tex:mat,w:u*4,h:v*4,off:Math.abs(Math.floor(A[0]*2+A[2]*7))%510,id});
+  quads.push({p:[A,B,C,E],r:((n>>16)&255)*m,g:((n>>8)&255)*m,b:(n&255)*m,tex:mat,w:u*4,h:v*4,off:part===null?Math.abs(Math.floor(A[0]*2+A[2]*7))%510:(part+Math.floor(a[0]*2+a[1]*7))&511,id,moving:part!==null});
  }
  function box(x,y,z,w,h,d,c,mat=0,light=1){
   const X=x+w,Y=y+h,Z=z+d;
@@ -738,18 +753,22 @@ function build(){
   box(mid-1.3,90,z-22,2.6,32,2.6,metal);box(mid-1.3,120,z-22,2.6,2.1,21,metal);box(mid-1.3,115,z-3,2.6,5.6,2.2,metal);box(mid+2.6,91,z-21,1.8,10,1.8,metal);
  }
  function panel(x,b,y,h,depth,c,grain,id0,style='normal',flip=false){
-   let orig=map,k=anim.get(id0)??(s.open.has(id0)?1:0),angle=(style==='dish'?1.42:style==='corner'?1.02:style==='fridge'?1.51:1.26)*k,co=Math.cos(angle),si=Math.sin(angle);
-   const p=flip?x+b:x;id=id0;
+   let orig=map,k=anim.get(id0)??(s.open.has(id0)?1:0),angle=(style==='dish'?1.42:style==='corner'?1.02:(style==='fridge'||style==='freezer')?1.51:1.26)*k,co=Math.cos(angle),si=Math.sin(angle);
+   const p=flip?x+b:x;id=id0;part=partSeed(id0);
    if(angle>.001)map=style==='dish'?((a,r,z)=>orig(a,y+(r-y)*co-(z-depth)*si,depth+(r-y)*si+(z-depth)*co)):((a,r,z)=>orig(p+(a-p)*co-(z-depth)*si*(flip?-1:1),r,depth+(a-p)*si*(flip?-1:1)+(z-depth)*co));
    box(x+.35,y,depth,b-.7,h,1.55,c,grain,1);
    box(x+.52,y+h-.3,depth+1.58,b-1.04,.26,.09,'#cfbda5',0,.85);
    if(style==='dish'){box(x+1.1,y+h-8,depth+1.6,b-2.2,7,.6,'#333a37');box(x+6,y+h-5,depth+2.36,b-12,1,1.5,metal);box(x+b-4,y+h-4.5,depth+2.35,.8,.8,.3,'#ecba64')}
-   if(style==='fridge'){box(x+4,y+h*.4,depth+1.65,1.3,60,1.5,'#272c29');box(x+4,y+h*.4,depth+3.16,1.3,60,.2,metal);box(x+.4,73,depth+1.65,b-.8,1,.1,edge);box(x+b/2-5,145,depth+1.65,10,19,.6,'#293133');box(x+b/2-2,159,depth+2.35,4,.85,.2,'#b3deda');for(let j=0;j<3;j++){box(x+6,91+j*38,depth-11,b-12,3,11,'#dae5e6');box(x+6,91+j*38,depth-11,b-12,9,1.3,'#b1c6cc')}}
+   if(style==='freezer'){
+    box(x+4,y+12,depth+1.65,1.3,39,1.5,'#272c29');
+    box(x+4,y+12,depth+3.16,1.3,39,.2,metal)
+   }
+   if(style==='fridge'){box(x+4,y+h*.4,depth+1.65,1.3,60,1.5,'#272c29');box(x+4,y+h*.4,depth+3.16,1.3,60,.2,metal);box(x+b/2-5,145,depth+1.65,10,19,.6,'#293133');box(x+b/2-2,159,depth+2.35,4,.85,.2,'#b3deda');for(let j=0;j<3;j++){box(x+6,91+j*38,depth-11,b-12,3,11,'#dae5e6');box(x+6,91+j*38,depth-11,b-12,9,1.3,'#b1c6cc')}}
    if(style==='normal'||style==='corner')box(x+2,y+(y>130?2:h-2.6),depth+1.61,b-4,.72,.47,'#272522');
-   map=orig;id='';
+   map=orig;id='';part=null;
  }
  function carcass(x,b,y,h,z,depth,kind,id0){
-  let inside=kind==='fridge'?'#d7d9d3':kind==='dish'?'#858b85':'#aa8c6b';
+  let inside=(kind==='fridge'||kind==='freezer')?'#d7d9d3':kind==='dish'?'#858b85':'#aa8c6b';
   id=id0;box(x+.15,y,z,b-.3,h,1.12,inside,0,.53);
   box(x+.1,y,z,1.5,h,depth, color,grain,.9);box(x+b-1.6,y,z,1.5,h,depth,color,grain,.89);
   box(x,y,z,b,1.35,depth,inside,0,.65);box(x,y+h-1.25,z,b,1.25,depth,color,grain,1.02);
@@ -778,6 +797,7 @@ function build(){
   const k=anim.get(key)??Number(s.open.has(key)),pivot=y+h,orig=map,theta=k*1.53,co=Math.cos(theta),si=Math.sin(theta),half=h*.5;
   id=key;
   for(let i=0;i<2;i++){
+   part=partSeed(key)+i*173;
    const sy=pivot-i*half*co,sz=depth+i*half*si,sign=i?-1:1;
    map=(a,r,t)=>orig(a,sy+r*co+t*si*sign,sz-r*si*sign+t*co);
    box(x+.4,-half+.32,0,b-.8,half-.55,1.42,color,grain);
@@ -787,11 +807,11 @@ function build(){
   map=orig;
   if(k>.03)for(let a of [x+2,x+b-3]){const p=depth+half*si;
    quad([a,pivot-38,11],[a+1,pivot-36,10],[a+1,pivot-half*co,p-1],[a,pivot-half*co-1,p-1],metal,.94)}
-  id=''
+  id='';part=null
  }
  function drawer(x,b,y,h,d,key,index=0){
   let k=anim.get(key)??Number(s.open.has(key)),z=d-1.6+k*(d*.67);
-  id=key;
+  id=key;part=partSeed(key);
   if(k>.01){
    box(x+2,y+2,z-d+9,b-4,1.5,d-9,'#a9967b',1);
    box(x+2,y+3,z-d+9,b-4,h*.58,1.3,'#776454',1);
@@ -799,7 +819,7 @@ function build(){
    if(index===2)for(let n=1;n<5;n++)box(x+(b-10)*n/5+4,y+3.4,z-d+10,.85,6,d-12,'#8a7362',1)
   }
   box(x+.35,y,z,b-.7,h,1.5,color,grain);box(x+1.75,y+h-2.8,z+1.61,b-3.5,.9,.54,'#262824');
-  box(x+1.7,y+h-.3,z+1.52,b-3.4,.28,.13,'#c7b598',0,.75);id=''
+  box(x+1.7,y+h-.3,z+1.52,b-3.4,.28,.13,'#c7b598',0,.75);id='';part=null
  }
  function plumbing(mid,depth){
    box(mid-19,71,depth-43,38,15,28,'#767f7c');
@@ -808,15 +828,17 @@ function build(){
    box(mid+9,56,2,4,4,depth-32,'#bcc2bb');
    for(let j=0;j<2;j++){box(mid-11+j*5,25,11,1.5,60,1.7,metal);box(mid-12+j*5,40,11,3.5,3.5,3,j?'#8f5346':'#527493')}
  }
- function cold(x,b,key){
-  id=key;
-  box(x+2,12,2,b-4,207,.5,'#c5d5dd');box(x+4,205,5,b-8,3,33,'#f1ffff');
+ function cold(x,b,low,up){
+  id=low;
+  box(x+2,12,2,b-4,59,.5,'#c5d5dd');
   for(let j=0;j<3;j++){
    let y=13+j*18;
    box(x+3,y,10,b-6,16.9,45,'#adbdc5');
    box(x+4,y+11,55,b-8,3,1.2,'#829399');box(x+4,y+15,55,b-8,1,1.2,'#edf5ff')
   }
-  for(let y of [74,103,133,164,193]){
+  id=up;
+  box(x+2,74.4,2,b-4,144.6,.5,'#c5d5dd');box(x+4,205,5,b-8,3,33,'#f1ffff');
+  for(let y of [75,103,133,164,193]){
    box(x+2,y,3,b-4,.75,49,'#c2d6d7');box(x+2,y,52,b-4,1.5,1.4,'#ebf3f5')
   }
   if(s.decor){
@@ -847,9 +869,12 @@ function build(){
   let flipped=o.run.r==='B'?false:o.run.r==='C'?false:o.j===o.run.count-1;
   box(x,0,0,b,10,d-6,'#181917');
   if(kind==='fridge'){
-   carcass(x,b,9,213,0,58.4,kind,low);
-   cold(x,b,low);
-   panel(x,b,9,212,58.5,'#adb5b7',0,low,kind,true);return
+   carcass(x,b,9,64,0,58.4,'freezer',low);
+   carcass(x,b,73,149,0,58.4,kind,up);
+   cold(x,b,low,up);
+   box(x+.35,72.05,58.4,b-.7,1.9,.95,'#242a2c');
+   panel(x,b,9,63.15,58.5,'#adb5b7',0,low,'freezer',true);
+   panel(x,b,73.85,147.15,58.5,'#adb5b7',0,up,kind,true);return
   }
   if(o===P.tower){
    carcass(x,b,9,213,0,58.4,'tower',low);
@@ -976,7 +1001,8 @@ function softwareRender(w,h,r,project){
       let intensity=br+.075-.15*x/w, shade=0;
       if(noiseTable){
         let X=(a[3]+u*ut+v*vt)/z+base,Y=(a[4]+u*uu+v*vu)/z;
-        shade=noiseTable[((Y&511)<<9)+(X&511)];
+        let ix=Math.floor(X),iy=Math.floor(Y),fx=X-ix,fy=Y-iy,x0=ix&511,x1=(ix+1)&511,y0=(iy&511)<<9,y1=((iy+1)&511)<<9;
+        shade=(noiseTable[y0+x0]*(1-fx)+noiseTable[y0+x1]*fx)*(1-fy)+(noiseTable[y1+x0]*(1-fx)+noiseTable[y1+x1]*fx)*fy;
       }
       let led=face.led?Math.pow(clamp((a[4]+u*uu+v*vu)/z/face.h,0,1),2)*75:0;let red=clamp(fr*intensity+shade+led,0,255),green=clamp(fg*intensity+.87*shade+.79*led,0,255),blue=clamp(fb*intensity+.7*shade+.46*led,0,255);
       colors[k]=(255<<24)|(blue<<16)|(green<<8)|red;
@@ -996,7 +1022,9 @@ function gpuSetup(){
  const program=G.createProgram();
  function compile(type,src){let shader=G.createShader(type);G.shaderSource(shader,src);G.compileShader(shader);if(!G.getShaderParameter(shader,G.COMPILE_STATUS))throw new Error(G.getShaderInfoLog(shader));G.attachShader(program,shader)}
  compile(G.VERTEX_SHADER,'attribute vec3 p;attribute vec3 c;attribute vec3 tex;varying vec3 rgb;varying vec3 tc;void main(){float v=1.0/p.z;gl_Position=vec4(p.xy*v,(1.0-p.z)*v,v);rgb=c;tc=tex;}');
- compile(G.FRAGMENT_SHADER,'precision highp float;varying vec3 rgb;varying vec3 tc;void main(){vec2 uv=tc.xy;float shade=0.0;if(tc.z>1.5){float k=0.026*uv.x-0.037*uv.y+0.93*sin(uv.y*0.02+uv.x*.008)+0.24*cos(uv.x*0.031);shade=.013*sin(k)+.016*cos(k*1.6)+.072*(1.0-smoothstep(0.0,.084,abs(sin(k))));}else if(tc.z>.5){float o=uv.x+2.6*sin(.012*uv.y+.023*uv.x)+.75*sin(.016*uv.y-.081*uv.x);shade=.028*sin(.083*o)+.02*sin(o*.356)+.012*sin(o*.892)+.01*sin(1.48*o)+.009*cos(o*.295+.023*uv.y);}gl_FragColor=vec4(rgb+vec3(1.,.86,.68)*shade,1.0);}');
+ const deriv=G.getExtension('OES_standard_derivatives');
+ const aa=deriv?'#extension GL_OES_standard_derivatives : enable\nprecision highp float;float attenuation(float x){return 1.0-smoothstep(1.0,3.0,fwidth(x));}':'precision highp float;float attenuation(float x){return 1.0;}';
+ compile(G.FRAGMENT_SHADER,aa+'varying vec3 rgb;varying vec3 tc;void main(){vec2 uv=tc.xy;float shade=0.0;if(tc.z>1.5){float k=0.026*uv.x-0.037*uv.y+0.93*sin(uv.y*0.02+uv.x*.008)+0.24*cos(uv.x*0.031);shade=.013*sin(k)+.016*cos(k*1.6)+.072*(1.0-smoothstep(0.0,.084,abs(sin(k))));}else if(tc.z>.5){float o=uv.x+2.6*sin(.012*uv.y+.023*uv.x)+.75*sin(.016*uv.y-.081*uv.x);shade=.028*sin(.083*o)*attenuation(.083*o)+.02*sin(o*.356)*attenuation(.356*o)+.012*sin(o*.892)*attenuation(.892*o)+.01*sin(1.48*o)*attenuation(1.48*o)+.009*cos(o*.295+.023*uv.y)*attenuation(.295*o);}gl_FragColor=vec4(rgb+vec3(1.,.86,.68)*shade,1.0);}');
  G.linkProgram(program);if(!G.getProgramParameter(program,G.LINK_STATUS))throw new Error(G.getProgramInfoLog(program));
  G.useProgram(program);let buf=G.createBuffer();G.bindBuffer(G.ARRAY_BUFFER,buf);
  for(const [a,i] of [['p',0],['c',12],['tex',24]]){let loc=G.getAttribLocation(program,a);G.enableVertexAttribArray(loc);G.vertexAttribPointer(loc,3,G.FLOAT,false,36,i)}
@@ -1043,7 +1071,7 @@ function render(){
   return [ax+(x*ca-z*sa)*p*r,ay+(zc*sp-y*cp)*p*r,p];
  }
  let mnX=1e6,mnY=1e6,mxX=-1e6,mxY=-1e6;
- for(let f of quads)for(let p of f.p){let [x,y]=projectPt(p);mnX=Math.min(mnX,x);mnY=Math.min(mnY,y);mxX=Math.max(mxX,x);mxY=Math.max(mxY,y)}
+ for(let f of quads)if(!f.moving)for(let p of f.p){let [x,y]=projectPt(p);mnX=Math.min(mnX,x);mnY=Math.min(mnY,y);mxX=Math.max(mxX,x);mxY=Math.max(mxY,y)}
  let safeH=h-50*scale,safeW=w-30*scale;
  r=Math.min(safeW*.9/(mxX-mnX),safeH*.89/(mxY-mnY))*zoom;
  ax=(w-(mnX+mxX)*r)/2+panX*w;ay=(safeH-(mnY+mxY)*r)/2+panY*h;
@@ -1071,7 +1099,7 @@ function sync(openBefore,openAfter){
   if(t0===null)t0=t;let v=clamp((t-t0)/duration,0,1),k=closing&&s.h?1-Math.pow(1-v,3.45):v*v*(3-2*v);
   set.forEach(id=>{let a=before.get(id)??Number(openBefore.has(id)),b=Number(openAfter.has(id));anim.set(id,a+(b-a)*k)});
   build();if(v<1)animId=requestAnimationFrame(step);else{animId=0;anim.clear()}
-  request(v<1)
+  request()
  }
  animId=requestAnimationFrame(step)
 }
