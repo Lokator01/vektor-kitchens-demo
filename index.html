@@ -45,10 +45,10 @@
 .vbScene{z-index:-1;background:linear-gradient(112deg,#0f1514 0%,#28312f 50%,#3f453e 95%)}
 .vbScene:before{content:"";background:radial-gradient(closest-side at 77% 52%,#cf996a30,transparent)}
 .vbScene>svg{width:82%;height:100%;left:25%;display:block}
-.vbScene img,.vbShot img,.vbChooser img{width:100%;height:100%;object-fit:cover;display:block;object-position:var(--focus)}
+.vbScene img{width:100%;height:100%;object-fit:cover;display:block;object-position:var(--focus)}
 .vbScene img{background:transparent}
 .vbScene:after{content:"";z-index:2;background:linear-gradient(178deg,#080b0bbf,#080b0b17 25%,#080b0b05 55%,#080c0980),linear-gradient(75deg,#090b0bed 0%,#0b0c0bc4 18%,#0b0c0b75 37%,#08090705 68%)}
-.vbScene picture[hidden],.vbShot[hidden],.vbChooser button[hidden]{display:none}
+.vbScene picture[hidden],.vbShot[hidden]{display:none}
 #vbTitle,#vbGuideTitle,#vbWorksTitle,#vbReviewsTitle{display:block;color:#fffbf3;font:400 clamp(66px,7.4vw,148px)/.995 var(--type);letter-spacing:-.05em}
 #vbTitle i,#vbGuideTitle i{font-weight:400;color:#f2c99e;letter-spacing:-.044em}
 .vbCopy{padding:0 0 2px;max-width:100%}
@@ -71,17 +71,17 @@
 .vbAlbumHeading{margin-bottom:26px}
 .vbAlbumHeading>a,.vbPublications a,.vbCaption>a,#vbReviews .vbReviewsLink,.vbSocial a{color:var(--pale);border-bottom:1px solid #e6be8d63;padding-bottom:2px;line-height:1.5}
 .vbPublications{justify-content:flex-start;gap:12px 24px;margin-top:18px}
-.vbShot>a{display:block;position:relative;aspect-ratio:1.46;overflow:hidden;border-radius:12px;background:#282c27;touch-action:pan-y pinch-zoom}
-.vbShot picture{position:absolute;inset:0}
-.vbShot img{user-select:none;-webkit-user-drag:none}
-.vbCaption{margin:14px 0;align-items:center;gap:10px;font-size:1.04rem;line-height:1.45}
-.vbCaption>a{font-size:.92rem;margin-left:auto}
-.vbChooser{display:flex;gap:9px;overflow:auto;max-width:100%;padding-bottom:3px}
-.vbChooser:empty{display:none}
-.vbChooser button{display:block;flex:0 0 clamp(58px,6.5vw,94px);padding:3px;aspect-ratio:1.43;border-radius:9px;border:1.5px solid transparent;opacity:.65;transition:opacity .22s ease,border .22s ease}
-.vbChooser button[aria-pressed=true]{border-color:#e7bc8c;opacity:1}
-.vbChooser button picture{display:block;width:100%;height:100%;overflow:hidden;border-radius:5px}
-.vbChooser button:focus-visible{outline-offset:-1px}
+#vbAlbum{min-width:0}
+.vbShot{margin:0}
+.vbPost{overflow:hidden;border-radius:12px;background:#282c27;min-width:0}
+.vbPost:empty{display:none}
+.vbPost iframe{display:block;max-width:100%;min-width:0!important}
+.vbCaption{margin:14px 0;align-items:center;gap:6px 10px;font-size:1.04rem;line-height:1.45;touch-action:pan-y pinch-zoom}
+.vbCaption>a{font-size:.92rem}
+.vbChooser{display:flex;flex-wrap:wrap;gap:8px}
+.vbChooser button{min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;color:var(--shade);transition:color .22s ease,border-color .22s ease}
+.vbChooser button[aria-pressed=true]{border-color:#e7bc8c;color:var(--pale)}
+.vbChooser button:focus-visible{outline-offset:2px}
 #vbReviewsTitle{font-family:inherit;text-transform:uppercase;font-size:clamp(49px,6vw,115px);letter-spacing:-.051em;font-weight:450}
 .vbReviewHead{align-items:center}
 .vbReviewHead a{font-size:clamp(17px,1.35vw,22px);color:#e2dfd5}
@@ -138,7 +138,6 @@
  #vbGuideTitle,#vbWorksTitle{font-size:clamp(36px,9vw,54px)}
  #vbWorks p{font-size:16px;margin:15px 0 20px}
  #vbGuide details p{margin:0}
- .vbShot>a{aspect-ratio:1.2}
  .vbAlbumHeading{margin-bottom:18px}
  #vbContact{padding-top:33px;padding-bottom:max(28px,env(safe-area-inset-bottom));gap:28px}
  .vbContactGrid{display:grid;gap:21px}.vbContactGrid>div{gap:3px}
@@ -154,14 +153,12 @@
 }
 @media(hover:hover){
  #vbGuide a:hover,#vbReviews a:hover,#vbWorks a:hover{color:#ffd9ac;border-color:currentColor}
- .vbChooser button:hover{opacity:1}
+ .vbChooser button:hover{color:var(--pale)}
 }
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
  #vbDraft[open],#vbNav.isOpen,.vbShot:not([hidden]),#vbGuide details[open] p{animation:vbOpen .3s ease-out}
  .vbCopy{animation:vbOpen .67s cubic-bezier(.16,.76,.26,1) both}
- .vbShot>a img{transition:transform .65s ease}
- .vbShot>a:hover img{transform:scale(1.025)}
  @keyframes vbOpen{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#vbHeader *,#vbCover *,#vbGuide *,#vbGuide *:after,#vbContact *,#vbWorks *,#vbWorks *:after,#configurator *,#vbDraft *,#sticky *{transition:none!important;animation:none!important}}
@@ -236,6 +233,27 @@
 <section id="vbWorks" aria-labelledby="vbWorksTitle">
 <div id="vbAlbum"><h2 id="vbWorksTitle">Работы ателье</h2>
   <p>В «Векторе» делают кухни, шкафы и&nbsp;другую корпусную мебель в&nbsp;Братске. Выберите понравившийся проект и&nbsp;покажите его мастеру.</p>
+  <div class="vbReel" role="group" aria-label="Фотографии кухонь">
+    <div class="vbChooser" role="group" aria-label="Выбрать кухню">
+      <button type="button" aria-controls="vbKitchen24" aria-pressed="true">Двухцветная</button>
+      <button type="button" aria-controls="vbKitchen86" aria-pressed="false">Компактная</button>
+      <button type="button" aria-controls="vbKitchen163" aria-pressed="false">П-образная</button>
+    </div>
+    <div id="vbFrames">
+      <figure class="vbShot" id="vbKitchen24">
+        <figcaption class="vbCaption"><strong>Белый верх, тёмный низ</strong><a href="https://t.me/mebel_vektor_bratsk/24" target="_blank" rel="noopener noreferrer">Оригинал в Telegram</a></figcaption>
+        <div class="vbPost" data-post="mebel_vektor_bratsk/24"></div>
+      </figure>
+      <figure class="vbShot" id="vbKitchen86" hidden>
+        <figcaption class="vbCaption"><strong>Компактный кухонный гарнитур</strong><a href="https://t.me/mebel_vektor_bratsk/86" target="_blank" rel="noopener noreferrer">Оригинал в Telegram</a></figcaption>
+        <div class="vbPost" data-post="mebel_vektor_bratsk/86"></div>
+      </figure>
+      <figure class="vbShot" id="vbKitchen163" hidden>
+        <figcaption class="vbCaption"><strong>П-образная кухня</strong><a href="https://t.me/mebel_vektor_bratsk/163" target="_blank" rel="noopener noreferrer">Оригинал в Telegram</a></figcaption>
+        <div class="vbPost" data-post="mebel_vektor_bratsk/163"></div>
+      </figure>
+    </div>
+  </div>
   <div class="vbPublications"><a class="" href="https://2gis.ru/bratsk/gallery/firm/7178140187107296" target="_blank" rel="noopener noreferrer">Фото работ в 2ГИС</a><a class="" href="https://t.me/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">Проекты в Telegram</a><a class="" href="https://vk.ru/mebel_vektor_bratsk" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div></div>
 <div id="vbGuide"><h2 id="vbGuideTitle">От эскиза <i>до&nbsp;расчёта</i></h2>
 <p>Для первого разговора достаточно примерных размеров и&nbsp;списка техники. Мастер уточнит детали, от&nbsp;которых зависит цена.</p>
@@ -355,31 +373,35 @@ show();window.addEventListener('resize',show,{passive:true});window.addEventList
  const shots=all('.vbShot'),btns=all('.vbChooser button'),jet=q('.vbReel'),fr=q('#vbFrames');
  if(!jet||!shots.length)return;
  let index=0,origin=null,moved=false;
- const show=(next,dir=1)=>{
+ const show=next=>{
   index=(next+shots.length)%shots.length;
-  for(let n=0;n<shots.length&&shots[index].dataset.failed;n++)index=(index+dir+shots.length)%shots.length;
-  if(shots[index].dataset.failed){jet.hidden=true;return}
-  shots.forEach((v,i)=>{v.hidden=i!==index});
-  btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  shots.forEach((shot,i)=>{shot.hidden=i!==index});
+  btns.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  const post=shots[index].querySelector('.vbPost');
+  if(!post||post.hasChildNodes())return;
+  const widget=document.createElement('script');
+  widget.async=true;
+  widget.src='https://telegram.org/js/telegram-widget.js?22';
+  widget.dataset.telegramPost=post.dataset.post;
+  widget.dataset.width='100%';
+  widget.dataset.dark='1';
+  widget.dataset.userpic='false';
+  widget.addEventListener('error',()=>widget.remove(),{once:true});
+  post.append(widget);
  };
- shots.forEach((s,i)=>{
-  const photo=s.querySelector('img');
-  function fail(){s.dataset.failed='true';if(btns[i])btns[i].hidden=true;if(index===i)show(i+1)}
-  photo.addEventListener('error',fail);
-  if(photo.complete&&!photo.naturalWidth)fail();
- });
+ show(0);
  btns.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
  jet.addEventListener('keydown',e=>{
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
-  e.preventDefault();const d=e.key==='ArrowRight'?1:-1;show(index+d,d);
-  if(btns[index])btns[index].focus({preventScroll:true});
+  e.preventDefault();const d=e.key==='ArrowRight'?1:-1;show(index+d);
+  btns[index].focus({preventScroll:true});
  });
  fr.addEventListener('pointerdown',e=>{if(e.isPrimary){origin=[e.clientX,e.clientY];moved=false}});
  fr.addEventListener('pointercancel',()=>origin=null);
  fr.addEventListener('pointerup',e=>{
   if(!origin)return;
   const dx=e.clientX-origin[0],dy=e.clientY-origin[1];origin=null;
-  if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.4){moved=true;const d=dx<0?1:-1;show(index+d,d)}
+  if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.4){moved=true;const d=dx<0?1:-1;show(index+d)}
  });
  fr.addEventListener('click',e=>{if(moved&&e.detail){moved=false;e.preventDefault()}});
 })();
